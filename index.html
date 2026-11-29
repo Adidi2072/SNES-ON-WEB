@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11152d">
+  <title>SNES-on-Web</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brand"><span class="mark">S</span><div><h1>SNES-on-Web</h1><p>Super Nintendo dans ton navigateur</p></div></div>
+      <span class="version">v1.0.1</span>
+    </header>
+
+    <section class="panel">
+      <div class="intro">
+        <p class="eyebrow">CONSOLE</p>
+        <h2>Super Nintendo Entertainment System</h2>
+        <p>Charge une ROM SNES que tu possèdes au format <b>.sfc</b> ou <b>.smc</b>.</p>
+      </div>
+
+      <label class="file-button" for="rom-file">Choisir une ROM SNES</label>
+      <input id="rom-file" type="file" accept=".sfc,.smc,application/octet-stream">
+      <p id="file-name" class="file-name">Aucun jeu sélectionné</p>
+
+      <div class="screen-wrap">
+        <div id="game" class="game"></div>
+        <div id="empty" class="empty">
+          <div class="console-icon">🎮</div>
+          <strong>Prêt à jouer ?</strong>
+          <span>Choisis un fichier .sfc ou .smc pour démarrer.</span>
+        </div>
+        <div id="loading" class="loading" hidden>
+          <div class="spinner"></div>
+          <strong>Chargement de l’émulateur SNES…</strong>
+          <span id="loading-detail">Préparation du jeu</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="fullscreen" type="button" disabled>Plein écran</button>
+        <button id="reset" type="button" disabled>Réinitialiser</button>
+      </div>
+      <p class="note">Les jeux ne sont pas fournis. Utilise uniquement des ROMs que tu es autorisé à utiliser.</p>
+    </section>
+    <footer>SNES-on-Web · Projet indépendant de NES-WEB</footer>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
